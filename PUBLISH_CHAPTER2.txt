@@ -1,0 +1,19 @@
+CHAPTER 2 - CODESPACE COMMANDS
+==============================
+
+On github.com open  lcc-works/lcc-works.github.io
+Code > Codespaces > Create codespace on main, then paste into the terminal.
+
+
+PUBLISH CHAPTER 2 (main page + super secret page)
+
+git pull -q && git fetch -q origin chapter2-ready:refs/remotes/origin/chapter2-ready && git checkout origin/chapter2-ready -- chapter2 super5ecret009675/chapter2 && (git diff --cached --quiet && echo "Chapter 2 is already live" || (git commit -qm "Publish Chapter 2" && git push -q && echo "Chapter 2 is going live (about a minute)"))
+
+
+TAKE CHAPTER 2 DOWN (players' RELOAD button waits until you publish it again)
+
+git pull -q && git rm -rq --ignore-unmatch chapter2 super5ecret009675/chapter2 && git commit -qm "Take Chapter 2 down" && git push -q && echo "Chapter 2 is off"
+
+
+Players who finish the live event press RELOAD and are sent to chapter2/.
+Everyone else stays in Chapter 1.

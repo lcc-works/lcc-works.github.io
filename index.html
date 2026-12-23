@@ -1,6 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head>
+	<head><script>
+(function () {
+	var d = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio');
+	window.BOOST_MAX_PX = 2100000;
+	try {
+		Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: function () {
+			var r = (d && d.get ? d.get.call(window) : 1) || 1, px = innerWidth * innerHeight * r * r;
+			return px > window.BOOST_MAX_PX ? r * Math.sqrt(window.BOOST_MAX_PX / px) : r;
+		} });
+	} catch (e) {}
+})();
+</script><script>
+window.BOOST_CHAPTERS = 1;
+(function () {
+	var c = null;
+	try { c = localStorage.getItem('boostcity_chapter'); } catch (e) {}
+	if (new URLSearchParams(location.search).get('chapter') === '1') { window.BOOST_CHAPTERS = 0; return; }
+	if (c !== '2') return;
+	fetch('chapter2/index.html', { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+		if (r.ok) location.replace('chapter2/' + location.search);
+	}).catch(function () {});
+})();
+</script>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Boost City</title>
@@ -111,7 +133,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15309836,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":14893660,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
