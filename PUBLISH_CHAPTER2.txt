@@ -2,7 +2,7 @@ CHAPTER 2 - HOW TO SWITCH THE SITE OVER
 =======================================
 
 The branch  chapter2-ready  is the whole site with Chapter 2 as the front page.
-The branch  main            is Chapter 1 (with Chapter 2 in the chapter2/ folder).
+The branch  main            is Chapter 1 only.
 
 
 WHEN THE LIVE EVENT ENDS
@@ -19,10 +19,7 @@ git checkout -q main && git pull -q && git fetch -q origin chapter2-ready:refs/r
 3. Settings > Pages > Branch: back to  main  > Save
 
 
-OPTIONAL: HIDE CHAPTER 2 UNTIL THE EVENT
-(otherwise people who know the link /chapter2/ can open it early)
-
-git pull -q && git rm -rq --ignore-unmatch chapter2 super5ecret009675/chapter2 && git commit -qm "Take Chapter 2 down" && git push -q && echo "Chapter 2 is hidden"
-
-While it is hidden the RELOAD button at the end of the event waits. It unlocks
-by itself as soon as step 1 is done.
+UNTIL THEN
+Chapter 2 is not on main, so /chapter2/ does not open and nobody is redirected.
+The RELOAD button at the end of the event waits, and unlocks by itself as soon
+as step 1 is done.

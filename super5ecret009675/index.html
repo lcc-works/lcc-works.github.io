@@ -17,9 +17,19 @@ window.BOOST_CHAPTERS = 1;
 	var c = null;
 	try { c = localStorage.getItem('boostcity_chapter'); } catch (e) {}
 	if (new URLSearchParams(location.search).get('chapter') === '1') { window.BOOST_CHAPTERS = 0; return; }
-	if (c !== '2') return;
-	fetch('chapter2/index.html', { method: 'HEAD', cache: 'no-store' }).then(function (r) {
-		if (r.ok) location.replace('chapter2/' + location.search);
+	// BOOST_EVENT_OVER: 1 = the real live event has ended, 0 = it hasn't, unset = no answer yet
+	var t = '?t=' + Date.now();
+	Promise.all([
+		fetch('https://boostcity-mp.catboxfat.workers.dev/event' + t).then(function (r) { return r.json(); }),
+		fetch('https://liveevent.catboxfat.workers.dev/' + t, { method: 'POST', body: '' }).then(function (r) { return r.text(); }).catch(function () { return ''; })
+	]).then(function (a) {
+		var over = (a[0].start > 0 && a[0].now >= a[0].start + 98000) || (c === '2' && a[1].trim().toLowerCase() === 'true');
+		window.BOOST_EVENT_OVER = over ? 1 : 0;
+		if (!over) { try { localStorage.removeItem('boostcity_chapter'); } catch (e) {} return; }
+		if (c !== '2') return;
+		return fetch('chapter2/index.html', { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+			if (r.ok) location.replace('chapter2/' + location.search);
+		});
 	}).catch(function () {});
 })();
 </script>
@@ -133,7 +143,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":14983644,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":14983900,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
