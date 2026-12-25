@@ -1,19 +1,28 @@
-CHAPTER 2 - CODESPACE COMMANDS
-==============================
+CHAPTER 2 - HOW TO SWITCH THE SITE OVER
+=======================================
 
-On github.com open  lcc-works/lcc-works.github.io
-Code > Codespaces > Create codespace on main, then paste into the terminal.
-
-
-PUBLISH CHAPTER 2 (main page + super secret page)
-
-git pull -q && git fetch -q origin chapter2-ready:refs/remotes/origin/chapter2-ready && git checkout origin/chapter2-ready -- chapter2 super5ecret009675/chapter2 && (git diff --cached --quiet && echo "Chapter 2 is already live" || (git commit -qm "Publish Chapter 2" && git push -q && echo "Chapter 2 is going live (about a minute)"))
+The branch  chapter2-ready  is the whole site with Chapter 2 as the front page.
+The branch  main            is Chapter 1 (with Chapter 2 in the chapter2/ folder).
 
 
-TAKE CHAPTER 2 DOWN (players' RELOAD button waits until you publish it again)
+WHEN THE LIVE EVENT ENDS
 
-git pull -q && git rm -rq --ignore-unmatch chapter2 super5ecret009675/chapter2 && git commit -qm "Take Chapter 2 down" && git push -q && echo "Chapter 2 is off"
+1. On github.com open  lcc-works/lcc-works.github.io
+   Settings > Pages > Branch: pick  chapter2-ready  > Save
+   About a minute later the site is Chapter 2 for everybody.
+
+2. Later, to make it permanent, put Chapter 2 over main:
+   Code > Codespaces > Create codespace on main, and paste this in the terminal:
+
+git checkout -q main && git pull -q && git fetch -q origin chapter2-ready:refs/remotes/origin/chapter2-ready && git checkout origin/chapter2-ready -- . && (git diff --cached --quiet && echo "main is already Chapter 2" || (git commit -qm "Chapter 2 is the main page" && git push -q && echo "main is now Chapter 2"))
+
+3. Settings > Pages > Branch: back to  main  > Save
 
 
-Players who finish the live event press RELOAD and are sent to chapter2/.
-Everyone else stays in Chapter 1.
+OPTIONAL: HIDE CHAPTER 2 UNTIL THE EVENT
+(otherwise people who know the link /chapter2/ can open it early)
+
+git pull -q && git rm -rq --ignore-unmatch chapter2 super5ecret009675/chapter2 && git commit -qm "Take Chapter 2 down" && git push -q && echo "Chapter 2 is hidden"
+
+While it is hidden the RELOAD button at the end of the event waits. It unlocks
+by itself as soon as step 1 is done.
